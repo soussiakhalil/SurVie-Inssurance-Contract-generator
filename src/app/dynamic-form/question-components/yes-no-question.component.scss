@@ -1,0 +1,250 @@
+.yes-no-container {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.option-button {
+  flex: 1;
+  background-color: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  position: relative;
+  outline: none;
+  min-height: 140px;
+
+  &:hover {
+    border-color: #d1d5db;
+    background-color: #f9fafb;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px -8px rgba(0, 0, 0, 0.1);
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+  }
+
+  &.selected {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px -8px rgba(16, 185, 129, 0.2);
+  }
+
+  .option-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .option-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    svg {
+      width: 24px;
+      height: 24px;
+      transition: all 0.2s ease;
+    }
+  }
+
+  .option-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #111827;
+    transition: color 0.2s ease;
+  }
+
+  .option-indicator {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+
+    .indicator-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #10b981;
+      animation: dot-appear 0.3s ease-out;
+    }
+  }
+}
+
+// Yes option specific styling
+.yes-option {
+  &:hover {
+    border-color: #16a34a;
+    background-color: #f0fdf4;
+  }
+
+  &:focus {
+    border-color: #16a34a;
+  }
+
+  &.selected {
+    border-color: #16a34a;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+
+    .option-icon {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .option-text {
+      color: #15803d;
+      font-weight: 600;
+    }
+  }
+
+  .option-icon {
+    background-color: #f0fdf4;
+    color: #16a34a;
+  }
+}
+
+// No option specific styling
+.no-option {
+  &:hover {
+    border-color: #e31e24;
+    background-color: #fef2f2;
+  }
+
+  &:focus {
+    border-color: #e31e24;
+  }
+
+  &.selected {
+    border-color: #e31e24;
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+
+    .option-icon {
+      background-color: #e31e24;
+      color: #ffffff;
+    }
+
+    .option-text {
+      color: #b91c1c;
+      font-weight: 600;
+    }
+  }
+
+  .option-icon {
+    background-color: #fef2f2;
+    color: #e31e24;
+  }
+}
+
+@keyframes dot-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .yes-no-container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .option-button {
+    padding: 1.5rem 1rem;
+    min-height: 120px;
+
+    .option-icon {
+      width: 40px;
+      height: 40px;
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    .option-text {
+      font-size: 1.125rem;
+    }
+  }
+}
+
+// Accessibility improvements
+@media (prefers-reduced-motion: reduce) {
+  .option-button {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+
+    &.selected {
+      transform: none;
+    }
+  }
+
+  .option-icon,
+  .option-icon svg {
+    transition: none;
+  }
+
+  .indicator-dot {
+    animation: none;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .option-button {
+    border-width: 3px;
+
+    &.yes-option.selected {
+      border-color: #000000;
+      background-color: #ffffff;
+
+      .option-icon {
+        background-color: #000000;
+      }
+
+      .option-text {
+        color: #000000;
+      }
+    }
+
+    &.no-option.selected {
+      border-color: #000000;
+      background-color: #ffffff;
+
+      .option-icon {
+        background-color: #000000;
+      }
+
+      .option-text {
+        color: #000000;
+      }
+    }
+  }
+}

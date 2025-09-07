@@ -1,0 +1,328 @@
+<div class="admin-dashboard">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div class="header-content">
+      <h1>🔧 Admin Dashboard</h1>
+      <p>Complete control over the SurVie Insurance platform</p>
+      <div class="header-stats">
+        <div class="stat-card">
+          <span class="stat-number">{{ totalUsers }}</span>
+          <span class="stat-label">Total Users</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">{{ totalContracts }}</span>
+          <span class="stat-label">Total Contracts</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">{{ totalApplications }}</span>
+          <span class="stat-label">Applications</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">{{ totalBrokers }}</span>
+          <span class="stat-label">Brokers</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="dashboard-content">
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <button 
+        *ngFor="let tab of tabs" 
+        [class.active]="activeTab === tab.id"
+        (click)="setActiveTab(tab.id)"
+        class="tab-button">
+        {{ tab.label }}
+      </button>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+      <!-- Users Management Tab -->
+      <div *ngIf="activeTab === 'users'" class="tab-panel">
+        <div class="panel-header">
+          <h2>👥 Users Management</h2>
+          <button class="btn btn-primary" (click)="createUser()">Create User</button>
+        </div>
+        
+        <div class="search-bar">
+          <input 
+            type="text" 
+            placeholder="Search users..." 
+            [(ngModel)]="userSearchTerm"
+            class="search-input">
+        </div>
+
+        <div class="users-table">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let user of filteredUsers">
+                <td>
+                  <div class="user-info">
+                    <div class="user-avatar">{{ getUserInitials(user) }}</div>
+                    <span>{{ user.displayName || 'N/A' }}</span>
+                  </div>
+                </td>
+                <td>{{ user.email }}</td>
+                <td>
+                  <select 
+                    [value]="user.role" 
+                    (change)="updateUserRole(user, $event)"
+                    class="role-select">
+                    <option value="client">Client</option>
+                    <option value="broker">Broker</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                </td>
+                                    <td>
+                      <span class="status-badge" [class]="'status-' + (user.isActive ? 'active' : 'inactive')">
+                        {{ user.isActive ? 'Active' : 'Inactive' }}
+                      </span>
+                    </td>
+                <td>{{ user.createdAt?.toDate() | date:'short' }}</td>
+                <td>
+                  <div class="action-buttons">
+                    <button class="btn btn-small btn-secondary" (click)="editUser(user)">
+                      ✏️
+                    </button>
+                    <button class="btn btn-small btn-danger" (click)="deleteUser(user)">
+                      🗑️
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Contracts Management Tab -->
+      <div *ngIf="activeTab === 'contracts'" class="tab-panel">
+        <div class="panel-header">
+          <h2>📋 Contracts Management</h2>
+          <div class="filter-controls">
+            <select [(ngModel)]="contractStatusFilter" class="filter-select">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="active">Active</option>
+              <option value="expired">Expired</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="contracts-grid">
+          <div *ngFor="let contract of filteredContracts" class="contract-card">
+            <div class="contract-header">
+              <h3>Contract #{{ contract.policyNumber }}</h3>
+              <span class="status-badge" [class]="'status-' + contract.status">
+                {{ contract.status | titlecase }}
+              </span>
+            </div>
+            <div class="contract-details">
+                                <p><strong>Client:</strong> {{ contract.applicantInfo?.fullName || 'N/A' }}</p>
+              <p><strong>Coverage:</strong> ${{ contract.coverageDetails?.coverageAmount | number }}</p>
+              <p><strong>Premium:</strong> ${{ contract.premiumInfo?.monthlyPremium }}/month</p>
+              <p><strong>Effective Date:</strong> {{ contract.effectiveDate?.toDate() | date:'mediumDate' }}</p>
+            </div>
+            <div class="contract-actions">
+              <button class="btn btn-small btn-primary" (click)="viewContract(contract.id!)">
+                View
+              </button>
+              <button class="btn btn-small btn-secondary" (click)="editContract(contract)">
+                Edit
+              </button>
+              <button class="btn btn-small btn-danger" (click)="deleteContract(contract)">
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Applications Management Tab -->
+      <div *ngIf="activeTab === 'applications'" class="tab-panel">
+        <div class="panel-header">
+          <h2>📝 Applications Management</h2>
+          <div class="filter-controls">
+            <select [(ngModel)]="applicationStatusFilter" class="filter-select">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="under_review">Under Review</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="applications-list">
+          <div *ngFor="let app of filteredApplications" class="application-item">
+            <div class="app-info">
+              <h4>Application #{{ app.id?.substring(0, 8) }}</h4>
+                                <p><strong>Applicant:</strong> {{ app.formData?.['full_name'] || 'N/A' }}</p>
+              <p><strong>Submitted:</strong> {{ app.submittedAt?.toDate() | date:'medium' }}</p>
+              <p><strong>Status:</strong> 
+                <span class="status-badge" [class]="'status-' + app.status">
+                  {{ app.status | titlecase }}
+                </span>
+              </p>
+            </div>
+            <div class="app-actions">
+              <button class="btn btn-small btn-primary" (click)="reviewApplication(app)">
+                Review
+              </button>
+              <button class="btn btn-small btn-success" (click)="approveApplication(app)">
+                Approve
+              </button>
+              <button class="btn btn-small btn-danger" (click)="rejectApplication(app)">
+                Reject
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brokers Management Tab -->
+      <div *ngIf="activeTab === 'brokers'" class="tab-panel">
+        <div class="panel-header">
+          <h2>🏢 Brokers Management</h2>
+          <button class="btn btn-primary" (click)="addBroker()">Add Broker</button>
+        </div>
+
+        <div class="brokers-grid">
+          <div *ngFor="let broker of brokers" class="broker-card">
+            <div class="broker-header">
+              <h3>{{ broker.companyName || 'N/A' }}</h3>
+              <span class="status-badge" [class]="'status-' + (broker.isActive ? 'active' : 'inactive')">
+                {{ broker.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </div>
+            <div class="broker-details">
+              <p><strong>Email:</strong> {{ broker.contactInfo?.email || 'N/A' }}</p>
+              <p><strong>Phone:</strong> {{ broker.contactInfo?.phone || 'N/A' }}</p>
+              <p><strong>License:</strong> {{ broker.licenseNumber }}</p>
+              <p><strong>Specialization:</strong> {{ broker.specializations?.join(', ') || 'General' }}</p>
+            </div>
+            <div class="broker-actions">
+              <button class="btn btn-small btn-secondary" (click)="editBroker(broker)">
+                Edit
+              </button>
+              <button class="btn btn-small btn-danger" (click)="removeBroker(broker)">
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Settings Tab -->
+      <div *ngIf="activeTab === 'settings'" class="tab-panel">
+        <div class="panel-header">
+          <h2>⚙️ System Settings</h2>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-card">
+            <h3>Platform Configuration</h3>
+            <div class="setting-item">
+              <label>Platform Name</label>
+              <input type="text" [(ngModel)]="platformName" class="setting-input">
+            </div>
+            <div class="setting-item">
+              <label>Maintenance Mode</label>
+              <input type="checkbox" [(ngModel)]="maintenanceMode">
+            </div>
+            <button class="btn btn-primary" (click)="savePlatformSettings()">
+              Save Settings
+            </button>
+          </div>
+
+          <div class="setting-card">
+            <h3>Email Configuration</h3>
+            <div class="setting-item">
+              <label>SMTP Server</label>
+              <input type="text" [(ngModel)]="smtpServer" class="setting-input">
+            </div>
+            <div class="setting-item">
+              <label>SMTP Port</label>
+              <input type="number" [(ngModel)]="smtpPort" class="setting-input">
+            </div>
+            <button class="btn btn-primary" (click)="saveEmailSettings()">
+              Save Email Settings
+            </button>
+          </div>
+
+          <div class="setting-card">
+            <h3>Security Settings</h3>
+            <div class="setting-item">
+              <label>Session Timeout (minutes)</label>
+              <input type="number" [(ngModel)]="sessionTimeout" class="setting-input">
+            </div>
+            <div class="setting-item">
+              <label>Require 2FA for Admins</label>
+              <input type="checkbox" [(ngModel)]="require2FA">
+            </div>
+            <button class="btn btn-primary" (click)="saveSecuritySettings()">
+              Save Security Settings
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytics Tab -->
+      <div *ngIf="activeTab === 'analytics'" class="tab-panel">
+        <div class="panel-header">
+          <h2>📊 Analytics & Reports</h2>
+          <div class="date-range">
+            <input type="date" [(ngModel)]="startDate" class="date-input">
+            <span>to</span>
+            <input type="date" [(ngModel)]="endDate" class="date-input">
+            <button class="btn btn-primary" (click)="generateReport()">Generate Report</button>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="chart-card">
+            <h3>User Growth</h3>
+            <div class="chart-placeholder">
+              📈 User registration trend over time
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h3>Contract Volume</h3>
+            <div class="chart-placeholder">
+              📊 Monthly contract creation statistics
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h3>Revenue Overview</h3>
+            <div class="chart-placeholder">
+              💰 Premium collection and revenue metrics
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h3>Application Success Rate</h3>
+            <div class="chart-placeholder">
+              🎯 Approval vs rejection ratios
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

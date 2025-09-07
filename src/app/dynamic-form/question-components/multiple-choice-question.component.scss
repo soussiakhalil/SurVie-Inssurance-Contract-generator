@@ -1,0 +1,140 @@
+.multiple-choice-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.option-button {
+  background-color: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.75rem 2.25rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  outline: none;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    border-color: #cbd5e1;
+    background-color: #f8fafc;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  &:focus {
+    border-color: #e31e24;
+    box-shadow: 0 0 0 3px rgba(227, 30, 36, 0.1);
+  }
+
+  &.selected {
+    border-color: #e31e24;
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    box-shadow: 0 8px 25px rgba(227, 30, 36, 0.15);
+
+    &:hover {
+      border-color: #b91c1c;
+      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    }
+  }
+
+  .option-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .option-text {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: #111827;
+    line-height: 1.4;
+  }
+
+  .option-description {
+    font-size: 0.875rem;
+    color: #6b7280;
+    line-height: 1.4;
+  }
+
+  .option-indicator {
+    color: #e31e24;
+    margin-left: 1rem;
+    flex-shrink: 0;
+
+    svg {
+      width: 22px;
+      height: 22px;
+      filter: drop-shadow(0 2px 4px rgba(227, 30, 36, 0.2));
+    }
+  }
+
+  // Animation for selection
+  &.selected .option-indicator {
+    animation: checkmark-appear 0.3s ease-out;
+  }
+}
+
+@keyframes checkmark-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .option-button {
+    padding: 1.25rem 1.5rem;
+
+    .option-text {
+      font-size: 1rem;
+    }
+
+    .option-description {
+      font-size: 0.8rem;
+    }
+  }
+}
+
+// Accessibility improvements
+@media (prefers-reduced-motion: reduce) {
+  .option-button {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+
+  .option-indicator {
+    animation: none;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .option-button {
+    border-width: 3px;
+
+    &.selected {
+      border-color: #000000;
+      background-color: #ffffff;
+    }
+  }
+}

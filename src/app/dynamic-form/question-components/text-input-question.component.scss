@@ -1,0 +1,206 @@
+.text-input-container {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.input-wrapper {
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
+.text-input {
+  width: 100%;
+  padding: 1.75rem 2.25rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 1rem;
+  font-size: 1.25rem;
+  background-color: #ffffff;
+  color: #000000;
+  transition: all 0.3s ease;
+  outline: none;
+  font-family: inherit;
+  font-weight: 500;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(10px);
+
+  &::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+  }
+
+  &:focus {
+    border-color: #e31e24;
+    box-shadow: 0 0 0 3px rgba(227, 30, 36, 0.1), 0 8px 25px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    color: #000000;
+    transform: translateY(-1px);
+  }
+
+  &:hover:not(:focus) {
+    border-color: #cbd5e1;
+    background-color: #f8fafc;
+    color: #000000;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  &.has-value {
+    border-color: #e31e24;
+    background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+    color: #000000;
+  }
+
+  &.has-error {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+
+    &:focus {
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+  }
+
+  // Special styling for different input types
+  &[type="number"] {
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: #000000;
+  }
+
+  &[type="date"] {
+    font-family: inherit;
+    color: #000000;
+
+    &::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      border-radius: 4px;
+      margin-left: 8px;
+      opacity: 0.6;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  &[type="email"],
+  &[type="tel"] {
+    text-transform: lowercase;
+    color: #000000;
+  }
+}
+
+.input-border {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e31e24, #b91c1c);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(227, 30, 36, 0.3);
+}
+
+.text-input:focus+.input-border {
+  width: 100%;
+}
+
+.character-count {
+  text-align: right;
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-top: 0.5rem;
+
+  &.over-limit {
+    color: #dc2626;
+    font-weight: 500;
+  }
+}
+
+// Animation for value appearance
+.text-input.has-value {
+  animation: value-appear 0.3s ease-out;
+}
+
+@keyframes value-appear {
+  0% {
+    background-color: #ffffff;
+  }
+
+  50% {
+    background-color: #f0fdf4;
+  }
+
+  100% {
+    background-color: #ecfdf5;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .text-input {
+    padding: 1.25rem 1.5rem;
+    font-size: 1rem;
+
+    &[type="number"] {
+      font-size: 1.125rem;
+    }
+  }
+}
+
+// Accessibility improvements
+@media (prefers-reduced-motion: reduce) {
+
+  .text-input,
+  .input-border {
+    transition: none;
+  }
+
+  .text-input.has-value {
+    animation: none;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .text-input {
+    border-width: 3px;
+
+    &:focus {
+      border-color: #000000;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.2);
+    }
+
+    &.has-error {
+      border-color: #cc0000;
+    }
+  }
+}
+
+// Dark mode support (if needed in the future)
+@media (prefers-color-scheme: dark) {
+  .text-input {
+    background-color: #1f2937;
+    border-color: #374151;
+    color: #f9fafb;
+
+    &::placeholder {
+      color: #6b7280;
+    }
+
+    &:focus {
+      background-color: #1f2937;
+      border-color: #10b981;
+    }
+
+    &:hover:not(:focus) {
+      background-color: #111827;
+      border-color: #4b5563;
+    }
+  }
+}

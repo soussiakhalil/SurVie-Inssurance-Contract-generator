@@ -1,0 +1,247 @@
+<!-- Hero Section -->
+<section class="hero">
+  <!-- Floating background elements -->
+  <div class="floating-element"></div>
+  <div class="floating-element"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">
+          Protect what <span class="highlight">matters</span>
+          <br>— as soon as today
+        </h1>
+        <p class="hero-subtitle">
+          Apply for term life insurance in minutes, with just a few health questions and no medical exams for policies
+          up to $3M.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-large" (click)="getStarted()">
+            <span>Get started</span>
+            <i class="arrow">→</i>
+          </button>
+
+         
+
+          <button class="btn btn-secondary" (click)="viewLatestContract()"
+            style="margin-left: 0.5rem; background: #e31e24; color: white;">
+            View Latest Contract
+          </button>
+        </div>
+        <div class="hero-features">
+          <div class="feature-badge">
+            <span class="badge-icon">✓</span>
+            <span class="badge-text">No medical exam required</span>
+          </div>
+          <div class="feature-badge">
+            <span class="badge-icon">⚡</span>
+            <span class="badge-text">Apply in minutes</span>
+          </div>
+          <div class="feature-badge">
+            <span class="badge-icon">🛡️</span>
+            <span class="badge-text">Up to $3M coverage</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="family-photo">
+          <img src="images/0-269_about-happy-family-transparent-background.png"
+            alt="Happy family - SureVie life insurance protection" class="family-img">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Indicators -->
+<section class="trust-indicators" id="trust-section">
+  <div class="container">
+    <div class="trust-content">
+      <p class="trust-label">Trusted by families nationwide</p>
+      <div class="awards">
+        <div class="award award-1">
+          <div class="award-icon-wrapper">
+            <div class="award-badge">⭐⭐⭐⭐⭐</div>
+            <div class="award-glow"></div>
+          </div>
+          <div class="award-content">
+            <p class="award-text">Best Digital Life Insurance</p>
+            <p class="award-source">Insurance Weekly</p>
+          </div>
+          <div class="award-decoration"></div>
+        </div>
+        <div class="award award-2">
+          <div class="award-icon-wrapper">
+            <div class="award-badge">🏆</div>
+            <div class="award-glow"></div>
+          </div>
+          <div class="award-content">
+            <p class="award-text">Top Rated Insurance Provider</p>
+            <p class="award-source">Consumer Choice</p>
+          </div>
+          <div class="award-decoration"></div>
+        </div>
+        <div class="award award-3">
+          <div class="award-icon-wrapper">
+            <div class="award-badge">🥇</div>
+            <div class="award-glow"></div>
+          </div>
+          <div class="award-content">
+            <p class="award-text">Excellence in Customer Service</p>
+            <p class="award-source">Industry Awards</p>
+          </div>
+          <div class="award-decoration"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Statistics -->
+<section class="statistics">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item" *ngFor="let stat of stats">
+        <div class="stat-value">{{ stat.value }}</div>
+        <div class="stat-label">{{ stat.label }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Why choose SureVie?</h2>
+      <p class="section-subtitle">
+        We've simplified life insurance to give you peace of mind without the complexity
+      </p>
+    </div>
+    <div class="features-grid">
+      <!-- Quick Application -->
+      <div class="feature-card feature-animate" [attr.data-delay]="200">
+        <div class="feature-image-container">
+          <img src="images/Quick Application.png" alt="Quick digital application process" class="feature-image">
+          <div class="feature-overlay">
+            <div class="feature-icon">⚡</div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3 class="feature-title">Quick Application</h3>
+          <p class="feature-description">Get a quote and apply in minutes with our streamlined digital process.</p>
+        </div>
+      </div>
+
+      <!-- Comprehensive Coverage -->
+      <div class="feature-card feature-animate" [attr.data-delay]="400">
+        <div class="feature-image-container">
+          <img src="images/Comprehensive Coverage.png" alt="Comprehensive family protection" class="feature-image">
+          <div class="feature-overlay">
+            <div class="feature-icon">🛡️</div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3 class="feature-title">Comprehensive Coverage</h3>
+          <p class="feature-description">Protect your family with flexible term life insurance options from $100K to
+            $5M.</p>
+        </div>
+      </div>
+
+      <!-- Affordable Rates -->
+      <div class="feature-card feature-animate" [attr.data-delay]="600">
+        <div class="feature-image-container">
+          <img src="images/Affordable Rates.png" alt="Affordable insurance rates" class="feature-image">
+          <div class="feature-overlay">
+            <div class="feature-icon">💰</div>
+          </div>
+        </div>
+        <div class="feature-content">
+          <h3 class="feature-title">Affordable Rates</h3>
+          <p class="feature-description">Competitive pricing starting as low as $15/month for healthy applicants.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Coverage Control Section -->
+<section class="coverage-control">
+  <div class="container">
+    <div class="coverage-content">
+      <div class="coverage-text">
+        <h2 class="coverage-title">You're in control of your coverage</h2>
+        <p class="coverage-description">
+          Life changes, and so should your insurance. Adjust your coverage as your needs evolve —
+          whether you're paying down your mortgage, your children become independent, or your financial situation
+          changes.
+        </p>
+        <button class="btn btn-primary" (click)="getQuote()">
+          Get My Quote
+        </button>
+      </div>
+      <div class="coverage-visual">
+        <div class="coverage-chart">
+          <div class="chart-bar" style="height: 80%;">
+            <span class="chart-label">$1M</span>
+          </div>
+          <div class="chart-bar" style="height: 60%;">
+            <span class="chart-label">$750K</span>
+          </div>
+          <div class="chart-bar" style="height: 40%;">
+            <span class="chart-label">$500K</span>
+          </div>
+          <div class="chart-bar" style="height: 25%;">
+            <span class="chart-label">$250K</span>
+          </div>
+        </div>
+        <p class="chart-note">Adjust your coverage as your life changes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Smart questions you may be asking</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" *ngFor="let faq of faqs; let i = index" [class.active]="faq.isOpen">
+        <button class="faq-question" (click)="toggleFaq(i)">
+          <span>{{ faq.question }}</span>
+          <span class="faq-toggle" [class.rotated]="faq.isOpen">+</span>
+        </button>
+        <div class="faq-answer" [class.open]="faq.isOpen">
+          <p>{{ faq.answer }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA Section -->
+<section class="final-cta">
+  <div class="container">
+    <div class="cta-content">
+      <div class="cta-text">
+        <h2 class="cta-title">Security and peace of mind for your family</h2>
+        <p class="cta-description">
+          Don't leave your family's financial security to chance. With SureVie life insurance,
+          you can provide them with the stability they need to stay in their home, finish school,
+          and build the future you've always envisioned for them.
+        </p>
+        <button class="btn btn-primary btn-large" (click)="getStarted()">
+          Protect My Family
+        </button>
+      </div>
+      <div class="cta-image">
+        <div class="family-image">
+          <span class="family-icon">👨‍👩‍👧‍👦</span>
+          <div class="protection-shield">🛡️</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

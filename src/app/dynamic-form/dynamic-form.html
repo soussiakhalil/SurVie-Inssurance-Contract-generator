@@ -1,0 +1,100 @@
+<div class="dynamic-form-container">
+  <!-- Progress bar -->
+  <div class="progress-container">
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="progressPercentage"></div>
+    </div>
+  </div>
+
+  <!-- Loading state -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>Loading questions...</p>
+  </div>
+
+  <!-- Main form content - Questions Phase -->
+  <main *ngIf="!isLoading && currentQuestion && currentPhase === 'questions'" class="form-main">
+    <div class="question-container">
+      <!-- Question content -->
+      <div class="question-content">
+        <h1 class="question-title">{{ currentQuestion.title }}</h1>
+        <p *ngIf="currentQuestion.subtitle" class="question-subtitle">
+          {{ currentQuestion.subtitle }}
+        </p>
+      </div>
+
+      <!-- Answer options based on question type -->
+      <div class="answer-container">
+        <!-- Multiple choice questions -->
+        <app-multiple-choice-question *ngIf="currentQuestion.type === 'multiple-choice'" [question]="currentQuestion"
+          [value]="currentAnswer" (valueChange)="onAnswerChange($event)"></app-multiple-choice-question>
+
+        <!-- Text input questions -->
+        <app-text-input-question
+          *ngIf="currentQuestion.type === 'text' || currentQuestion.type === 'number' || currentQuestion.type === 'date' || currentQuestion.type === 'email' || currentQuestion.type === 'phone'"
+          [question]="currentQuestion" [value]="currentAnswer"
+          (valueChange)="onAnswerChange($event)"></app-text-input-question>
+
+        <!-- Yes/No questions -->
+        <app-yes-no-question *ngIf="currentQuestion.type === 'yes-no'" [question]="currentQuestion"
+          [value]="currentAnswer" (valueChange)="onAnswerChange($event)"></app-yes-no-question>
+      </div>
+
+      <!-- Help text -->
+      <div *ngIf="currentQuestion.helpText" class="help-text">
+        <p>{{ currentQuestion.helpText }}</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Broker Selection Phase -->
+  <main *ngIf="!isLoading && currentPhase === 'broker-selection'" class="form-main">
+    <app-broker-selection (brokerSelected)="onBrokerSelected($event)" (selectionSkipped)="onBrokerSelectionSkipped()">
+    </app-broker-selection>
+  </main>
+
+  <!-- Third-Party Selection Phase -->
+  <main *ngIf="!isLoading && currentPhase === 'third-party-selection'" class="form-main">
+    <app-third-party-management [preSelectedThirdParties]="selectedThirdParties"
+      (thirdPartiesSelected)="onThirdPartiesSelected($event)" (selectionSkipped)="onThirdPartySelectionSkipped()">
+    </app-third-party-management>
+  </main>
+
+  <!-- Navigation footer -->
+  <footer *ngIf="!isLoading && currentPhase === 'questions'" class="form-footer">
+    <div class="footer-content">
+      <button *ngIf="canGoPrevious" class="nav-button secondary" (click)="goToPrevious()">
+        Previous
+      </button>
+
+      <div class="spacer"></div>
+
+      <button class="nav-button primary" [disabled]="!canGoNext" (click)="goToNext()">
+        {{ currentQuestionIndex === questions.length - 1 ? 'Continue to Broker Selection' : 'Next' }}
+      </button>
+    </div>
+  </footer>
+
+  <!-- Navigation footer for broker/third-party phases -->
+  <footer *ngIf="!isLoading && (currentPhase === 'broker-selection' || currentPhase === 'third-party-selection')"
+    class="form-footer">
+    <div class="footer-content">
+      <button class="nav-button secondary" (click)="goToPrevious()">
+        Previous
+      </button>
+
+      <div class="spacer"></div>
+
+      <button class="nav-button primary" [disabled]="!canGoNext" (click)="goToNext()">
+        {{ currentPhase === 'broker-selection' ? 'Continue to Third-Party Selection' : 'Complete Application' }}
+      </button>
+    </div>
+  </footer>
+
+  <!-- Question indicator dots (optional) -->
+  <div class="question-indicators" *ngIf="questions.length > 0">
+    <div *ngFor="let question of questions; let i = index" class="indicator-dot"
+      [class.active]="i === currentQuestionIndex" [class.completed]="i < currentQuestionIndex"
+      (click)="goToQuestion(i)"></div>
+  </div>
+</div>

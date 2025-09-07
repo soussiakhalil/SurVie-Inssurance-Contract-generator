@@ -1,0 +1,60 @@
+.question-wrapper {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.question-header {
+  text-align: center;
+  margin-bottom: 3rem;
+
+  .question-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .question-subtitle {
+    font-size: 1.125rem;
+    color: #6b7280;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+.question-content {
+  margin-bottom: 2rem;
+}
+
+.question-help {
+  text-align: center;
+  margin-top: 2rem;
+
+  p {
+    color: #6b7280;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+.question-error {
+  text-align: center;
+  margin-top: 1rem;
+
+  p {
+    color: #dc2626;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .question-header .question-title {
+    font-size: 2rem;
+  }
+}
